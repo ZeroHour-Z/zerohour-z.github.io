@@ -87,3 +87,59 @@ https://arxiv.org/pdf/2510.24431
 - 解决了一个问题：OneRec 在公开数据集上 scaling 还好不好使？传统推荐参数都在 emb 表里，scale 不起来，但是 sid 了之后进入 transformer 了，就能 scale 了
 
 #### Method
+
+#### Idea
+
+alignment 感觉作用不大
+
+-------
+
+### Decision-Oriented Recommendation Reranking: An Empirical Study of Its Promise and Limitations
+
+https://arxiv.org/abs/2609.40241
+
+建模重排：交互历史的文本描述作为状态，召回阶段的样本用 jev 输出候选概率
+
+推理延迟与效果处于传统模型与大模型之间，小规模还行
+
+### JevRec: Linguistic Encoding with Jev-like Decision Modeling for LLM-based Generative Recommendation
+
+https://arxiv.org/pdf/2610.36937
+
+这个有点意思
+
+#### Motivation
+
+![motivation](JevRec/motivation.png)
+
+(a). 定长 sid 不好。
+(b). 自然语言变长
+
+#### Method
+
+![frame](JevRec/frame.png)
+
+1. Linguistic Encoding: 把物品文本变成与频次挂钩的变长 SID 
+    - 先用共享的语义码本编码
+    - 再根据交互频次决定保留多长的语言前缀  
+    - 剪完了相同前缀会有碰撞，处理碰撞最后加一个 token
+
+2. Decision Modeling: 模型是怎么定长度的
+    - 输入用户历史：每个商品的 sid 前面都会贴一个紫色长度标签，告诉模型后面跟着的这个商品 sid 长度
+    - 编码解码，decoder 输入 [START] 和长度提示 L
+    - Length head 是类似 jev 模型的决策头来预测长度是3或4或5的概率
+    - Content head 三种长度并行预测
+    - Quota-based selection 是按照 Length head 输出的概率比例保留不同长度物品
+
+ ### Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation
+
+ https://arxiv.org/pdf/2611.41084
+
+ 直接用决策大模型本身来做自回归语义 ID 预测
+
+#### Motivation
+
+1. 语义 ID 的相似不一定是用户的真实下一步需求，比如内容相似其实是共享前缀，但是实际可能是功能互补，也就是仅仅是寓意相似
+
+2. jev 打分方式是把每个候选项分别拼接到上下文后面，逐个跑前向传播，再从候选专属状态里读出标量分数，在sid预测每一步都要把当前层所有合法子节点分别送进 llm 算一遍，开销太大了
+
