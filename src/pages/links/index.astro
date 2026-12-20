@@ -16,17 +16,16 @@ const headings = [
 
 const { friends } = links
 const linksConf = config.integ.links ?? null
-const linkEditPage = 'https://github.com/ZeroHour-Z/zero-hour-blog/blob/main/public/links.json'
+const linkEditPage = 'https://github.com/ZeroHour-Z/zerohour-z.github.io/blob/main/public/links.json'
 ---
 
 <PageLayout title='Links' {headings} comment>
-  <p>怎么可能有顺序呢，当然是随机的~ It's random</p>
   <h2 id='common-links'>Common Links</h2>
   <FriendList list={friends[0]} />
   <Collapse title='Links with Bad Status'>
     <FriendList list={friends[1]} />
   </Collapse>
-  {linksConf?.logbook && (
+  {!!linksConf?.logbook?.length && (
     <Collapse title='Link History Book'>
       <Timeline events={linksConf.logbook} />
     </Collapse>
@@ -42,11 +41,11 @@ const linkEditPage = 'https://github.com/ZeroHour-Z/zero-hour-blog/blob/main/pub
       <blockquote class='not-prose grid grid-cols-[auto_1fr] gap-x-2 break-words border-s-4 ps-4'>
         {
           linksConf.applyTip.map(({ name, val }: { name: string; val: string }) => {
-            const script = `navigator.clipboard.writeText('${val}');document.dispatchEvent(new CustomEvent('toast',{detail:{message:'Copied "${val}" to clipboard!'}}))`
+            const script = `navigator.clipboard.writeText(this.textContent.trim());document.dispatchEvent(new CustomEvent('toast',{detail:{message:'Copied to clipboard!'}}))`
             return (
               <>
                 <span class='text-end'>{name}:</span>
-                <samp class='cursor-pointer' onclick={script}>
+                <samp class='min-w-0 cursor-pointer [overflow-wrap:anywhere]' onclick={script}>
                   {val}
                 </samp>
               </>

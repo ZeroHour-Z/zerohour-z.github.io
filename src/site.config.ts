@@ -7,7 +7,7 @@ export const theme: ThemeUserConfig = {
   /** Will be used in index page & copyright declaration */
   author: 'ZeroHour',
   /** Description metadata for your website. Can be used in page metadata. */
-  description: 'love you :3',
+  description: '我生产音乐与代码 :3',
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
   favicon: '/favicon/ZeroHour_G_logo.ico',
   /** Specify the default language for this site. */
@@ -51,7 +51,7 @@ export const theme: ThemeUserConfig = {
       { title: 'Blog', link: '/blog' },
       { title: 'Docs', link: '/docs' },
       { title: 'Projects', link: '/projects' },
-      // { title: 'Links', link: '/links' },  // 已关闭友链功能
+      { title: 'Links', link: '/links' },
       { title: 'About', link: '/about' }
     ]
   },
@@ -109,25 +109,18 @@ export const theme: ThemeUserConfig = {
 }
 
 export const integ: IntegrationUserConfig = {
-  // Links management - 已关闭
-  // See: https://astro-pure.js.org/docs/integrations/links
-  // links: {
-  //   // Friend logbook
-  //   logbook: [
-  //     { date: '2025-03-16', content: 'Is there a leakage?' },
-  //     { date: '2025-03-16', content: 'A leakage of what?' },
-  //     { date: '2025-03-16', content: 'I have a full seat of water, like, full of water!' },
-  //     { date: '2025-03-16', content: 'Must be the water.' },
-  //     { date: '2025-03-16', content: "Let's add that to the words of wisdom." }
-  //   ],
-  //   // Yourself link info
-  //   applyTip: [
-  //     { name: 'Name', val: theme.title },
-  //     { name: 'Desc', val: theme.description || 'Null' },
-  //     { name: 'Link', val: 'https://astro-pure.js.org/' },
-  //     { name: 'Avatar', val: 'https://astro-pure.js.org/favicon/favicon.ico' }
-  //   ]
-  // },
+  links: {
+    logbook: [],
+    applyTip: [
+      { name: 'Name', val: theme.title },
+      { name: 'Desc', val: theme.description ?? "" },
+      { name: 'Link', val: 'https://zerohour.fun/' },
+      {
+        name: 'Avatar',
+        val: 'https://raw.githubusercontent.com/ZeroHour-Z/zerohour-z.github.io/main/src/assets/github.jpg'
+      }
+    ]
+  },
   // Enable page search function
   pagefind: true,
   // Add a random quote to the footer (default on homepage footer)
