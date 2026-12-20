@@ -35,7 +35,7 @@ const isActive = (link: string) => link !== '/' && path.startsWith(link)
         <Icon class='light hidden size-5' name='sun' />
         <Icon class='dark hidden size-5' name='moon' />
       </button>
-      <button id='toggleMenu' class='icon-btn sm:hidden' aria-expanded='false' title='Menu'>
+      <button id='toggleMenu' class='icon-btn sm:!hidden' aria-controls='mobileMenu' aria-expanded='false' title='Menu'>
         <span class='sr-only'>Menu</span>
         <Icon class='size-5' name='menu' />
       </button>

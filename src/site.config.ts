@@ -112,11 +112,11 @@ export const integ: IntegrationUserConfig = {
   links: {
     logbook: [],
     applyTip: [
-      { name: 'Name', val: theme.title },
-      { name: 'Desc', val: theme.description ?? "" },
-      { name: 'Link', val: 'https://zerohour.fun/' },
+      { name: '站名', val: theme.title },
+      { name: '简介', val: theme.description ?? "" },
+      { name: '网址', val: 'https://zerohour.fun/' },
       {
-        name: 'Avatar',
+        name: '头像',
         val: 'https://raw.githubusercontent.com/ZeroHour-Z/zerohour-z.github.io/main/src/assets/github.jpg'
       }
     ]
